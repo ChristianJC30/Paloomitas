@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="Estilo/style.css">
+    <title>Registro</title>
+</head>
+<body>
+    <form action="./backend/registro.php" method="POST">
+        <h2>Registro de usuario</h2>
+        <label>Usuario:</label>
+        <input type="text" name="usuario" required><br>
+        <label>Contraseña:</label>
+        <input type="password" name="contrasena" required><br>
+        <button type="submit">Registrarse</button>
+    </form>
+
+    <div id="mensaje" style="color: red; margin-top: 10px;"></div>
+
+    <a href="index.html">¿Ya tienes cuenta? Inicia sesión</a>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("error") === "usuario_ya_existe") {
+            document.getElementById("mensaje").textContent = "El usuario ya existe. Por favor elige otro.";
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Foro Online</title>
+    <link rel="stylesheet" href="./Estilo/foro.css">
+</head>
+<body>
+
+  <a href="backend/logout.php">Cerrar sesión</a>
+
+<div class="chat-container">
+    <h2>Palomitas y mas</h2>
+
+    <div id="publicaciones">
+        <!-- Las publicaciones se cargarán aquí dinámicamente -->
+    </div>
+
+    <!-- FORMULARIO DE PUBLICACIÓN -->
+    <form id="formPublicacion">
+        <input type="hidden" name="usuario_id" value="1">
+        <input type="text" name="contenido" placeholder="¿Qué estás pensando?" required>
+        <button type="submit">Publicar</button>
+    </form>
+</div>
+
+<script>
+// Cargar publicaciones al iniciar
+function cargarPublicaciones() {
+    fetch('backend/cargar_publicaciones.php')
+        .then(res => res.text())
+        .then(html => {
+            document.getElementById('publicaciones').innerHTML = html;
+            agregarEventosComentario();
+        });
+}
+
+// Enviar nueva publicación
+document.getElementById('formPublicacion').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const datos = new FormData(this);
+
+    fetch('backend/enviar_publicacion.php', {
+        method: 'POST',
+        body: datos
+    }).then(() => {
+        this.reset();
+        cargarPublicaciones();
+    });
+});
+
+// Agregar eventos a formularios de comentario una vez que se cargan
+function agregarEventosComentario() {
+    const formularios = document.querySelectorAll('.form-comentario');
+    formularios.forEach(form => {
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const datos = new FormData(this);
+            fetch('backend/enviar_comentario.php', {
+                method: 'POST',
+                body: datos
+            }).then(() => cargarPublicaciones());
+        });
+    });
+}
+
+cargarPublicaciones(); // al iniciar
+</script>
+
+</body>
+</html>
